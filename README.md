@@ -2,6 +2,21 @@
 
 Local **Retrieval-Augmented Generation** pipeline: your text corpus is chunked and indexed twice (semantic + keyword), results are merged with **Reciprocal Rank Fusion (RRF)**, and a local **Ollama** model answers using only the retrieved passages.
 
+
+## Setup
+
+- **Python 3** with a virtual environment recommended.
+- Install dependencies:
+
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate   # Windows: .venv\Scripts\activate
+  pip install -r requirements.txt
+  ```
+
+- First run needs network access to download the embedding model (Hugging Face cache).
+
+
 ## End-to-end flow
 
 ### 1. Corpus
@@ -100,19 +115,6 @@ flowchart LR
   chroma --> retrieve
   bm25 --> retrieve
 ```
-
-## Setup
-
-- **Python 3** with a virtual environment recommended.
-- Install dependencies:
-
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate   # Windows: .venv\Scripts\activate
-  pip install -r requirements.txt
-  ```
-
-- First run needs network access to download the embedding model (Hugging Face cache).
 
 ## Project layout
 
