@@ -1,60 +1,105 @@
-User name is Tosin
-User is a gap year student focused on computer science and entrepreneurship
-User builds apps using Python React SQL and C
-User participates in hackathons and ships prototypes quickly
+Retrieval-Augmented Generation (RAG) is a technique that combines information retrieval with large language model generation. Instead of relying solely on a model's parametric memory, RAG fetches relevant passages from an external knowledge base at inference time and conditions the model's output on that retrieved context. This grounds responses in up-to-date or domain-specific facts without requiring the model to be retrained.
 
-User long term goal is building a multi billion dollar AI company
-User wants to build AI powered robots and automation systems
-User is interested in software and hardware for robotics
+The two core components of a RAG system are a retriever and a generator. The retriever finds relevant documents or passages from a corpus. The generator, typically a large language model, reads the retrieved passages alongside the user query and produces an answer. The quality of the final answer is tightly coupled to the quality of the retrieval step.
 
-User currently working on cybersecurity startup
-Startup idea is website vulnerability scanner for small businesses
-Target platforms Shopify Wix WordPress
-Pricing idea 10 to 49 dollars per month
-Features include scan URL find vulnerabilities generate PDF report
+Dense retrieval uses neural embeddings to represent both documents and queries as vectors in a high-dimensional space. Similarity is computed by dot product or cosine distance. Models like sentence-transformers encode sentences into dense fixed-length vectors that capture semantic meaning. Two sentences that mean the same thing but use different words will be placed near each other in the embedding space, enabling semantic search beyond simple keyword overlap.
 
-User learning neural networks from scratch
-User wants to deploy neural networks to company website
-User using PyTorch for AI model development
+Sparse retrieval methods like BM25 (Best Match 25) score documents based on term frequency and inverse document frequency. BM25 is an improved version of TF-IDF that accounts for document length normalization and term saturation. It excels at exact keyword matching and is particularly useful when the query contains rare technical terms, product codes, or named entities that dense models may not encode well.
 
-User building AI trading model
-Trading model analyzes NQ and SP500
-Uses news sentiment and past trades
-Goal is high probability trade signals
-Uses Alpaca for live trading
+Hybrid search combines dense and sparse retrieval to get the best of both worlds. A pure dense retriever might miss an exact product name. A pure BM25 retriever will fail to find a paraphrase or synonym. Hybrid search runs both retrievers in parallel and fuses their result lists into a single ranked output.
 
-User participates in hackathons
-Built CoreSense hybrid AI life assistant
-Used React Native offline AI and cloud routing
-Built DevPilot voice coding assistant
-Built Iron Man Suit Builder collaborative web app
+Reciprocal Rank Fusion (RRF) is a score-free fusion algorithm for combining multiple ranked lists. For each item in any ranked list, its contribution to the fused score is 1 divided by (k plus its rank), where k is a smoothing constant typically set to 60. Items that appear near the top of any list gain a high contribution. Items that appear in multiple lists accumulate contributions from each. RRF is parameter-light and avoids the need to normalize scores across retrieval systems that may use incompatible scales.
 
-User wants to grow digital presence
-Posts on TikTok YouTube Instagram
-Runs two TikTok accounts
-One for student advice
-One for relatable content
+Chunking is the process of splitting a document into smaller pieces before indexing. Chunk size is a critical hyperparameter. Chunks that are too large may contain irrelevant text that dilutes the signal. Chunks that are too small may lack enough context for the language model to generate a useful answer. Overlapping chunks with a stride shorter than the chunk size help preserve context across boundaries, so important information is less likely to get cut off at the edge of a chunk.
 
-User creating addictive mobile games using Swift
-User interested in AI product development
-User building website security scanning SaaS
+Embeddings are dense vector representations of text. They are produced by encoding models trained with contrastive learning objectives. Sentence-transformers are a class of models fine-tuned so that semantically similar sentences are mapped to nearby vectors. The model all-MiniLM-L6-v2 is a compact and fast sentence transformer that produces 384-dimensional embeddings and performs well across a range of retrieval benchmarks while remaining suitable for local inference on CPU.
 
-User practices piano
-Learning worship medley
-Practicing scales drop 2 voicings passing chords
+ChromaDB is an open-source vector database designed for storing and querying embeddings. It supports persistent storage, meaning indexes survive across process restarts. ChromaDB supports multiple distance metrics including cosine similarity, which is the most common choice for semantic search because it is invariant to vector magnitude. Collections in ChromaDB group embeddings with associated metadata and support efficient approximate nearest neighbor search using HNSW (Hierarchical Navigable Small World) graphs.
 
-User trains calisthenics
-Working on handstand
-Practices flips and trampoline training
+HNSW is a graph-based approximate nearest neighbor algorithm. Nodes in the graph represent vectors. Edges connect each node to its approximate nearest neighbors at multiple resolution levels. Queries navigate the graph from coarse to fine layers, converging on approximate nearest neighbors in logarithmic time. HNSW trades a small amount of recall accuracy for orders of magnitude faster search compared to exact brute force.
 
-User studying math computer science physics previously
-Interested in top universities for computer science
+Large language models (LLMs) are neural networks trained on large text corpora using self-supervised objectives such as next token prediction. The transformer architecture, introduced in the 2017 paper Attention Is All You Need, underpins virtually all modern LLMs. Transformers use self-attention mechanisms to model relationships between all pairs of tokens in a sequence simultaneously, which makes them highly parallelizable during training and capable of capturing long-range dependencies.
 
-User wants frictionless productivity tools
-Interested in auto launching typing practice app
-Interested in creator growth systems
-Interested in AI automation workflows
+The attention mechanism in transformers computes queries, keys, and values from input token embeddings. For each query, attention scores against all keys are computed using scaled dot products. A softmax normalization converts scores to weights. The output is the weighted sum of values. Multi-head attention runs several attention operations in parallel with different learned projections, allowing the model to attend to different aspects of the input simultaneously.
 
-User prefers human sounding responses
-User prefers no em dashes
-User likes fast execution and MVP building
+Pre-training large language models involves feeding massive corpora of text and training the model to predict the next token given all prior tokens. This teaches grammar, world knowledge, reasoning patterns, and factual associations. GPT-style models are decoder-only transformers trained autoregressively. BERT-style models are encoder-only transformers trained with masked language modeling. Encoder-decoder models like T5 are used for sequence-to-sequence tasks.
+
+Fine-tuning adapts a pre-trained model to a specific task or domain by continuing training on a smaller labeled dataset. Full fine-tuning updates all model parameters and is expensive for large models. Parameter-efficient fine-tuning methods reduce the cost. LoRA (Low-Rank Adaptation) injects trainable low-rank matrix pairs into the attention layers and freezes the original weights. Only the small adapter matrices are updated, dramatically reducing the number of trainable parameters while retaining most of the full fine-tune quality.
+
+Quantization reduces the memory and compute requirements of a model by representing weights with lower bit-width numbers. FP16 uses 16-bit floats instead of 32-bit. INT8 quantization represents weights as 8-bit integers. 4-bit quantization like GGUF format allows very large models to run on consumer hardware. Quantization introduces approximation error but modern techniques like GPTQ and AWQ minimize quality degradation, making quantized models viable for most inference use cases.
+
+Ollama is a runtime for running large language models locally. It manages model downloads, quantization formats, and a local API server compatible with the OpenAI chat completions interface. Ollama supports a wide range of open-weight models including Mistral, LLaMA, Gemma, Phi, and Qwen. Models are distributed as GGUF files and run via llama.cpp under the hood. The local server listens on port 11434 and accepts API requests for chat and completion tasks.
+
+Mistral 7B is an open-weight language model released by Mistral AI. Despite having only 7 billion parameters it achieves competitive performance with much larger models on many benchmarks. Mistral uses grouped-query attention for efficient inference and sliding window attention to handle long contexts without quadratic memory growth. It is widely used as a base model for fine-tuning and is a popular choice for local RAG deployments because it runs comfortably on machines with 8GB of RAM.
+
+Prompt engineering is the practice of crafting inputs to a language model to reliably produce desired outputs. In RAG systems, the prompt typically includes a system instruction, the retrieved context passages, and the user query. Instructing the model to answer using only the provided context is a common technique to reduce hallucination and keep responses grounded. Few-shot examples can be included in the prompt to demonstrate the desired output format.
+
+Hallucination refers to the generation of factually incorrect or entirely fabricated content by a language model. LLMs hallucinate because they are trained to produce fluent, plausible text, not necessarily truthful text. RAG reduces hallucination by grounding the model on retrieved evidence. However, the model can still hallucinate by ignoring the context or misinterpreting it. Evaluation of RAG systems must assess both retrieval quality and generation faithfulness independently.
+
+Context window refers to the maximum number of tokens a language model can process in a single forward pass. Early transformer models had context windows of 512 to 2048 tokens. Modern models support 8k to 128k tokens. In RAG, retrieved passages must fit within the context window alongside the query and system prompt. If the retrieved context is too long, passages must be truncated or filtered. Context window size directly affects how many retrieved chunks can be provided to the model.
+
+Tokenization is the process of converting raw text into a sequence of token identifiers that the model processes. Different models use different tokenizers. Byte pair encoding (BPE) builds a vocabulary by iteratively merging the most frequent pairs of symbols starting from individual characters. The number of tokens in a string depends on the tokenizer and the text content. Technical or rare terms tend to split into more tokens than common words.
+
+Vector similarity search is a core operation in dense retrieval. Given a query vector, the task is to find the stored vectors most similar to it according to a distance metric. Exact search scales linearly with the number of stored vectors. Approximate nearest neighbor (ANN) algorithms like HNSW, IVF (Inverted File Index), and ScaNN sacrifice a small amount of recall for dramatically faster search, enabling retrieval from millions of vectors in milliseconds.
+
+The embedding model used for indexing and the embedding model used at query time must be identical. Mixing models produces incomparable vectors and completely breaks retrieval. When upgrading to a new embedding model, all documents must be re-embedded and the index rebuilt from scratch. Embedding model selection involves trade-offs between vector dimensionality, inference speed, memory usage, and retrieval quality.
+
+Reranking is a technique that improves retrieval quality by applying a more powerful but slower model as a second stage. The first stage retrieval (dense, sparse, or hybrid) produces a candidate set of passages. A cross-encoder reranker reads each query-passage pair together and assigns a relevance score. Cross-encoders are far more accurate than bi-encoders at relevance judgment because they model the interaction between query and passage rather than encoding them independently. The top reranked passages are then passed to the generator.
+
+Cross-encoder models take a pair of texts as input and output a single relevance score. They are based on transformer models that jointly encode both texts and apply a classification head. Because they process both texts together, they capture fine-grained semantic relationships and are more accurate than embedding cosine similarity alone. The trade-off is that cross-encoders are much slower: they must run once per query-document pair, making them unsuitable for first-stage retrieval over large corpora.
+
+Metadata filtering allows retrieval to be constrained to a subset of the corpus based on structured attributes. For example, documents can be filtered by date range, source, category, or language before or during vector search. This improves precision when the user query implies a specific scope. ChromaDB and other vector databases support metadata filtering as part of the query API, combining it with vector similarity search in a single operation.
+
+Semantic chunking is an alternative to fixed-size chunking that splits documents at natural semantic boundaries such as paragraph breaks, sentence boundaries, or topic shifts rather than at a fixed character count. Semantic chunking tends to produce more coherent chunks that are better aligned with retrieval units, but it is more complex to implement and may produce chunks of highly variable size.
+
+The knowledge base in a RAG system can be updated incrementally by adding new documents without rebuilding the entire index. In ChromaDB this is done by calling the collection add method with new embeddings and document content. BM25 does not natively support incremental updates and typically requires a full rebuild when the corpus changes. For production systems that require real-time updates, this asymmetry between dense and sparse indexes must be handled in the ingestion pipeline.
+
+Evaluation metrics for retrieval include Recall at K, Precision at K, Mean Average Precision (MAP), and Normalized Discounted Cumulative Gain (NDCG). Recall at K measures what fraction of relevant documents appear in the top K results. NDCG accounts for the position of relevant documents, assigning higher scores when relevant results appear near the top of the ranked list. Ground truth relevance judgments are required to compute these metrics.
+
+Evaluation metrics for RAG generation include ROUGE, BLEU, BERTScore, and faithfulness metrics. ROUGE measures n-gram overlap between the generated answer and a reference answer. BERTScore uses contextual embeddings to compute a soft token-level similarity. Faithfulness metrics check whether each claim in the generated answer is supported by the retrieved context, typically using a separate model to assess entailment.
+
+Retrieval quality is often the bottleneck in RAG systems. A perfect generator cannot compensate for irrelevant retrieval. Common failure modes include missed relevant passages when queries are short or ambiguous, irrelevant passages when the corpus contains documents superficially similar to the query, and passage truncation that cuts off critical information. Debugging retrieval by inspecting ranked results independently of the generator is an essential step in developing reliable RAG pipelines.
+
+Instruction-tuned models are language models fine-tuned with human feedback or supervised instruction-following data to better follow natural language instructions. Base models trained only with next token prediction are difficult to prompt reliably and tend to continue text rather than answer questions. Instruction-tuned variants of models like Mistral and LLaMA are specifically designed to respond helpfully to user instructions and are the standard choice for RAG deployment.
+
+Reinforcement Learning from Human Feedback (RLHF) is a training technique used to align language models with human preferences. A reward model is trained on human comparisons of model outputs. The language model is then fine-tuned with reinforcement learning to maximize the reward model score. RLHF is responsible for much of the conversational quality and instruction-following ability of models like ChatGPT. Direct Preference Optimization (DPO) is a simpler alternative that achieves similar alignment without the reinforcement learning loop.
+
+Knowledge graphs represent structured factual knowledge as entities and relationships. They can be used to augment RAG systems by providing structured context alongside unstructured text passages. Graph RAG systems traverse the knowledge graph from entities mentioned in the query to find related facts that may not be easily retrieved from text alone. Combining structured knowledge graphs with unstructured passage retrieval is an active area of RAG research.
+
+Semantic search differs from keyword search in that it understands the meaning and intent behind a query rather than matching exact words. A keyword search for "cardiac event" would miss a document that only contains "heart attack." A semantic search would correctly identify the document as relevant because both terms are embedded near each other in the vector space. Semantic search is particularly valuable for natural language queries, question answering, and domains with rich synonym usage.
+
+Sentence transformers are trained using siamese or triplet network architectures. A siamese network passes two texts through the same encoder and computes a similarity score between their embeddings. Training uses pairs of semantically similar and dissimilar texts. The loss function pulls similar pairs close together in the embedding space and pushes dissimilar pairs apart. This training objective produces embeddings where cosine similarity correlates with semantic relatedness.
+
+The MTEB (Massive Text Embedding Benchmark) is a comprehensive benchmark for evaluating text embedding models across retrieval, clustering, classification, summarization, and reranking tasks. Models are evaluated on dozens of datasets spanning multiple languages. MTEB scores provide a standardized way to compare embedding models and select the best one for a specific use case. all-MiniLM-L6-v2 performs competitively on MTEB retrieval tasks despite its small size.
+
+Cosine similarity measures the angle between two vectors regardless of their magnitude. It is computed as the dot product of two unit-normalized vectors. A cosine similarity of 1 means the vectors are identical in direction. A value of 0 means they are orthogonal. Negative values indicate opposite directions. For sentence embeddings, cosine similarity is preferred over Euclidean distance because embeddings produced by transformers tend to live on or near the unit hypersphere.
+
+Approximate nearest neighbor benchmarks like ANN-Benchmarks measure the trade-off between search speed, memory usage, and recall across different algorithms and datasets. HNSW consistently ranks among the top algorithms on these benchmarks, offering high recall with fast query times. The ef_construction and M parameters in HNSW control the trade-off between index build time and quality: higher values produce more accurate indexes at the cost of longer construction time and more memory.
+
+Open-weight models are large language models whose weights are publicly released, allowing anyone to download and run them locally. The open-weight ecosystem includes Meta's LLaMA series, Mistral models, Google's Gemma series, Microsoft's Phi series, and Alibaba's Qwen series among many others. Open-weight models democratize access to capable language models and are essential for privacy-sensitive applications where sending data to a third-party API is not acceptable.
+
+Inference optimization techniques like KV-cache reuse, batching, and speculative decoding improve the throughput of language model serving. The KV cache stores the key and value tensors computed for prior tokens in the context, avoiding recomputation on each generation step. Batching processes multiple requests simultaneously, improving GPU utilization. Speculative decoding uses a small draft model to propose multiple tokens at once, which the larger model verifies in parallel, accelerating generation without changing output distribution.
+
+Multi-vector retrieval methods like ColBERT represent both queries and documents as sets of token-level vectors rather than a single vector. Relevance is scored by computing the maximum similarity between each query token vector and any document token vector, then summing these per-token maximal similarities. This late interaction approach is more expressive than single-vector bi-encoders while still being indexable for fast retrieval, bridging the gap between bi-encoders and cross-encoders.
+
+The retrieval augmented generation paradigm was formalized in the 2020 paper RAG: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks by Lewis et al. at Facebook AI Research. The paper demonstrated that combining a dense retriever with a generator significantly improved performance on open-domain question answering tasks compared to pure parametric models, establishing the foundation for the RAG systems widely deployed today.
+
+Self-RAG is an extension of standard RAG where the model learns to retrieve on demand by generating special retrieval tokens. Rather than always retrieving context, the model decides when retrieval is needed based on the query. After retrieving, the model generates critique tokens to assess the relevance of each retrieved passage and the quality of its own output. Self-RAG trains the model jointly on generation and retrieval decisions using distillation from a stronger model.
+
+Contextual compression is a RAG technique that extracts only the most relevant portion of each retrieved passage before feeding it to the generator. Instead of passing entire chunks, a compression model or the generator itself identifies the sentences within each chunk that directly address the query. This reduces noise and allows more diverse passages to fit within the context window.
+
+Hypothetical document embeddings (HyDE) is a retrieval augmentation technique where the language model first generates a hypothetical answer to the query, and then the embedding of that hypothetical answer is used as the query vector for retrieval rather than the embedding of the original question. Because the hypothetical answer is in the same distribution as real documents, it can be a better query vector for finding relevant passages, particularly for complex questions.
+
+Structured output generation constrains the language model to produce responses in a specific format such as JSON, Markdown tables, or XML. This is achieved by format prompting, grammars that restrict the token sampling distribution, or post-processing with a parser. Structured outputs are useful in RAG pipelines that need to return answers in a machine-readable form for downstream processing or display.
+
+Chunking strategies significantly affect retrieval quality. Sentence-level chunking produces very short chunks with high density of information but may lack context. Paragraph-level chunking provides more context but may dilute the signal. Fixed-size character chunking with overlap is simple and effective for general use. Recursive text splitting attempts to split on paragraph breaks first, then sentence breaks, then word breaks, only falling back to character splitting if necessary to meet the target chunk size.
+
+Memory in conversational RAG systems refers to the mechanism for incorporating prior turns of a conversation into retrieval and generation. A naive approach concatenates recent message history with the current query. More sophisticated approaches maintain a compressed memory store, retrieve relevant past exchanges alongside document passages, or use the conversation history to reformulate the current query before retrieval.
+
+RAG versus fine-tuning is a common architectural decision. RAG keeps knowledge external and updateable without retraining. Fine-tuning embeds knowledge into model weights, enabling faster inference without retrieval overhead. The choice depends on how frequently the knowledge changes, whether the knowledge is factual or stylistic, and the available compute budget. In practice many systems combine both: a fine-tuned model with domain-specific style and RAG for up-to-date factual grounding.
+
+Embedding model dimensionality affects both storage requirements and retrieval quality. Higher dimensional embeddings can encode more information but require more memory and slower distance computations. Modern embedding models produce vectors ranging from 384 dimensions (all-MiniLM-L6-v2) to 1536 dimensions (OpenAI text-embedding-ada-002) to 4096 dimensions (some state-of-the-art models). Dimensionality reduction techniques like PCA can compress embeddings at the cost of some retrieval quality.
+
+Production RAG systems must handle query latency, throughput, and reliability requirements. Latency is dominated by embedding the query, running vector search, and generating the response. Vector search on a well-indexed ChromaDB collection of millions of documents typically completes in under 100 milliseconds. LLM generation latency depends on model size, hardware, and output length. Caching embeddings and query results can significantly reduce latency for repeated or similar queries.
+
+Negative mining is a technique used when training or evaluating retrieval models. Hard negatives are passages that are superficially similar to the query but semantically irrelevant. Training a retrieval model on hard negatives teaches it to make finer-grained distinctions and improves precision. In BM25, negatives that share keywords with the query but discuss different topics are naturally challenging. In dense retrieval, passages near the query in embedding space but not actually relevant are the hard negatives.
