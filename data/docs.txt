@@ -1,0 +1,60 @@
+User name is Tosin
+User is a gap year student focused on computer science and entrepreneurship
+User builds apps using Python React SQL and C
+User participates in hackathons and ships prototypes quickly
+
+User long term goal is building a multi billion dollar AI company
+User wants to build AI powered robots and automation systems
+User is interested in software and hardware for robotics
+
+User currently working on cybersecurity startup
+Startup idea is website vulnerability scanner for small businesses
+Target platforms Shopify Wix WordPress
+Pricing idea 10 to 49 dollars per month
+Features include scan URL find vulnerabilities generate PDF report
+
+User learning neural networks from scratch
+User wants to deploy neural networks to company website
+User using PyTorch for AI model development
+
+User building AI trading model
+Trading model analyzes NQ and SP500
+Uses news sentiment and past trades
+Goal is high probability trade signals
+Uses Alpaca for live trading
+
+User participates in hackathons
+Built CoreSense hybrid AI life assistant
+Used React Native offline AI and cloud routing
+Built DevPilot voice coding assistant
+Built Iron Man Suit Builder collaborative web app
+
+User wants to grow digital presence
+Posts on TikTok YouTube Instagram
+Runs two TikTok accounts
+One for student advice
+One for relatable content
+
+User creating addictive mobile games using Swift
+User interested in AI product development
+User building website security scanning SaaS
+
+User practices piano
+Learning worship medley
+Practicing scales drop 2 voicings passing chords
+
+User trains calisthenics
+Working on handstand
+Practices flips and trampoline training
+
+User studying math computer science physics previously
+Interested in top universities for computer science
+
+User wants frictionless productivity tools
+Interested in auto launching typing practice app
+Interested in creator growth systems
+Interested in AI automation workflows
+
+User prefers human sounding responses
+User prefers no em dashes
+User likes fast execution and MVP building
